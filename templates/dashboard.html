@@ -1,0 +1,79 @@
+{% extends "layout.html" %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h2>Dashboard</h2>
+  <div>Signed in as <strong>{{ session.user }}</strong></div>
+</div>
+
+<div class="row">
+  <div class="col-md-6">
+    <div class="card mb-3">
+      <div class="card-body">
+        <h5 class="card-title">Project Record</h5>
+        {% if project %}
+          <h6>{{ project.title }}</h6>
+          <pre class="small">{{ project.content }}</pre>
+        {% else %}
+          <p>No project data yet.</p>
+        {% endif %}
+      </div>
+    </div>
+
+    <div class="card mb-3">
+      <div class="card-body">
+        <h5 class="card-title">Add Link</h5>
+        <form method="post" action="/add_link">
+          <div class="mb-2"><input class="form-control" name="title" placeholder="Title"></div>
+          <div class="mb-2"><input class="form-control" name="url" placeholder="https://example.com"></div>
+          <button class="btn btn-success">Add Link</button>
+        </form>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-body">
+        <h5 class="card-title">Upload Photo</h5>
+        <form method="post" action="/upload_photo" enctype="multipart/form-data">
+          <div class="mb-2"><input type="file" name="photo" class="form-control"></div>
+          <div class="mb-2"><input class="form-control" name="caption" placeholder="Caption (optional)"></div>
+          <button class="btn btn-primary">Upload</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-md-6">
+    <div class="card mb-3">
+      <div class="card-body">
+        <h5 class="card-title">Links</h5>
+        <ul class="list-group">
+          {% for l in links %}
+            <li class="list-group-item"><a href="{{ l.url }}" target="_blank">{{ l.title }}</a></li>
+          {% else %}
+            <li class="list-group-item">No links yet.</li>
+          {% endfor %}
+        </ul>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-body">
+        <h5 class="card-title">Photos</h5>
+        <div class="row">
+          {% for p in photos %}
+            <div class="col-6 mb-3">
+              <div class="card">
+                <img src="/uploads/{{ p.filename }}" class="card-img-top" style="height:160px;object-fit:cover">
+                <div class="card-body p-2"><small>{{ p.caption }}</small></div>
+              </div>
+            </div>
+          {% else %}
+            <div class="col-12">No photos yet.</div>
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+{% endblock %}

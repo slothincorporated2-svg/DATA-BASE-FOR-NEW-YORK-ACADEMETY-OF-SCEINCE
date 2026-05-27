@@ -1,0 +1,14 @@
+{% extends "layout.html" %}
+{% block content %}
+  <h2>Project Record</h2>
+  {% if project %}
+    <div class="card">
+      <div class="card-body">
+        <h4>{{ project.title }}</h4>
+        <pre class="small">{{ project.content }}</pre>
+      </div>
+    </div>
+  {% else %}
+    <p>No project saved.</p>
+  {% endif %}
+{% endblock %}
